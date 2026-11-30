@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>-</title>
+        <style>
+            body { font-family: sans-serif; text-align: center; margin: 0; }
+            main { border: 1px solid black; width: 300px; max-width: calc(100% - 60px); margin: 40px auto; padding: 20px; }
+            h1 { font-size: 32px; margin: 0; }
+            #week { font-size: 140px; margin: 0; }
+            footer { margin: 30px 0; }
+        </style>
+    </head>
+    <body>
+        <main aria-live="polite" aria-busy="false">
+            <h1>WEEK</h1>
+            <p id="week">-</p>
+            <p id="date">-</p>
+        </main>
+        <footer>
+            <a href="https://leimont.co.uk">leimont.co.uk</a></footer>
+            <script>
+            fetch('https://whatweekisit.leimont.co.uk/api/week').then(response => {
+                if (!response.ok) throw new Error('API unavailable');
+                return response.json();
+            }).then(data => {
+                document.getElementById('week').textContent = data.week.week;
+                document.title = 'Week ' + data.week.week;
+                
+                document.getElementById('date').textContent = new Date().toLocaleDateString('en-GB', {
+                    timeZone: 'Europe/London',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }).catch(error => {
+                document.getElementById('week').textContent = '—';
+                document.getElementById('date').textContent = 'Unavailable';
+                console.error(error);
+                });
+        </script>
+
+    </body>
+</html>
