@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Playlist Converter</title>
+
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #121212;
+            color: white;
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input {
+            background: #252525;
+            color: white;
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #spotify {
+            background: #1DB954;
+            color: black;
+        }
+
+        #apple {
+            background: #FA3455;
+            color: white;
+        }
+
+        #convert {
+            background: white;
+            color: black;
+        }
+
+        progress {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        #status {
+            white-space: pre-wrap;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Playlist Converter</h1>
+    <p>Transfer your Spotify playlists to Apple Music.</p>
+
+    <input
+        type="url"
+        id="playlist"
+        placeholder="https://open.spotify.com/playlist/..."
+    >
+
+    <button id="spotify">Connect Spotify</button>
+    <button id="apple" disabled>Connect Apple Music</button>
+    <button id="convert" disabled>Convert playlist</button>
+
+    <progress id="progress" value="0" max="100"></progress>
+    <p id="status" role="status"></p>
+
+    <script
+        src="https://js-cdn.music.apple.com/musickit/v3/musickit.js"
+        defer>
+    </script>
+
+    <script src="/js/converter.js" defer></script>
+</body>
+</html>
